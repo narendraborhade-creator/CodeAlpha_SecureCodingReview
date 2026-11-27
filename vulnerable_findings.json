@@ -1,0 +1,101 @@
+[
+  {
+    "rule_id": "SAST-001",
+    "title": "Hardcoded Secret in Variable 'APP_SECRET_KEY'",
+    "severity": "HIGH",
+    "cwe": "CWE-798",
+    "owasp": "A07:2021 Identification and Authentication Failures",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 15,
+    "snippet": "APP_SECRET_KEY = \"dev-secret-12345\"",
+    "remediation": "Load secrets from environment variables or a secret manager (e.g., os.environ.get())."
+  },
+  {
+    "rule_id": "SAST-001",
+    "title": "Hardcoded Secret in Variable 'ADMIN_API_TOKEN'",
+    "severity": "HIGH",
+    "cwe": "CWE-798",
+    "owasp": "A07:2021 Identification and Authentication Failures",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 16,
+    "snippet": "ADMIN_API_TOKEN = \"sk_live_hardcoded_admin_token_998877\"",
+    "remediation": "Load secrets from environment variables or a secret manager (e.g., os.environ.get())."
+  },
+  {
+    "rule_id": "SAST-008",
+    "title": "Debug Mode Enabled in Source Code",
+    "severity": "MEDIUM",
+    "cwe": "CWE-489",
+    "owasp": "A05:2021 Security Misconfiguration",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 17,
+    "snippet": "DEBUG_MODE = True  # VULN 8 (CWE-489): Debug mode left enabled",
+    "remediation": "Set DEBUG_MODE = False by default and control debug flags strictly via non-production env vars."
+  },
+  {
+    "rule_id": "SAST-002",
+    "title": "Weak Cryptographic Hash (hashlib.md5)",
+    "severity": "HIGH",
+    "cwe": "CWE-328",
+    "owasp": "A02:2021 Cryptographic Failures",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 29,
+    "snippet": "return hashlib.md5(password.encode(\"utf-8\")).hexdigest()",
+    "remediation": "Use a salted memory-hard KDF (hashlib.scrypt, Argon2id, or bcrypt) for passwords, or SHA-256+ for integrity."
+  },
+  {
+    "rule_id": "SAST-003",
+    "title": "SQL Injection via f-string Query Variable",
+    "severity": "CRITICAL",
+    "cwe": "CWE-89",
+    "owasp": "A03:2021 Injection",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 36,
+    "snippet": "return conn.execute(query).fetchone()",
+    "remediation": "Replace interpolated SQL strings with parameterized placeholders (?, %s) and bound tuples."
+  },
+  {
+    "rule_id": "SAST-004",
+    "title": "OS Command Injection Risk (subprocess.Popen with shell=True)",
+    "severity": "CRITICAL",
+    "cwe": "CWE-78",
+    "owasp": "A03:2021 Injection",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 42,
+    "snippet": "proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)",
+    "remediation": "Pass command arguments as a list with shell=False and strictly validate inputs against an allowlist."
+  },
+  {
+    "rule_id": "SAST-005",
+    "title": "Insecure Deserialization (pickle.loads)",
+    "severity": "CRITICAL",
+    "cwe": "CWE-502",
+    "owasp": "A08:2021 Software and Data Integrity Failures",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 49,
+    "snippet": "return pickle.loads(raw_bytes)",
+    "remediation": "Never unpickle untrusted data. Use JSON paired with HMAC-SHA256 signature verification."
+  },
+  {
+    "rule_id": "SAST-006",
+    "title": "Potential Path Traversal in File Open",
+    "severity": "HIGH",
+    "cwe": "CWE-22",
+    "owasp": "A01:2021 Broken Access Control",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 54,
+    "snippet": "target_path = os.path.join(base_dir, filename)",
+    "remediation": "Canonicalize paths with Path.resolve(), strip directory components, and verify containment within base_dir."
+  },
+  {
+    "rule_id": "SAST-007",
+    "title": "Arbitrary Code Execution via eval()",
+    "severity": "CRITICAL",
+    "cwe": "CWE-94",
+    "owasp": "A03:2021 Injection",
+    "file": "artifacts/file_generation/ttl=63d/intermediate/CodeAlpha_Tasks/CodeAlpha_SecureCodingReview/vulnerable_app/app.py",
+    "line": 61,
+    "snippet": "return float(eval(formula))",
+    "remediation": "Remove eval()/exec(). Use ast.literal_eval() for safe literal parsing or a strict expression parser."
+  }
+]
